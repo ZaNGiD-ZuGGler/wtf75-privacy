@@ -56,7 +56,7 @@
       <strong>App:</strong> WTF 75 (Weekly Track &amp; Focus 75%)<br />
       <strong>Package ID:</strong> app.wtf75<br />
       <strong>Developer:</strong> Himanshu Jangid<br />
-      <strong>Effective Date:</strong> December 24, 2026
+      <strong>Effective Date:</strong> December 30, 2026
     </p>
 
     <p>
@@ -69,17 +69,18 @@
     <p>
       Core attendance tracking in WTF 75 works completely offline. All data you create —
       including subjects, custom attendance targets, weekly timetables, daily Present/Absent/Holiday
-      logs, analytics filters, and home-screen widget data — is stored locally on your device.
-      We do not require accounts or store your attendance records on a developer-owned database.
+      logs, exam countdowns, analytics filters, and home-screen widget data — is stored locally
+      on your device. We do not require accounts or store your attendance records on a
+      developer-owned database.
     </p>
 
     <h2>2. Optional Timetable Photo Scan (Online Feature)</h2>
     <p>
-      If you choose to use the optional <strong>Timetable Photo Scan</strong> feature, the
-      timetable image you select or capture is transmitted over an encrypted HTTPS connection
-      through a <strong>Cloudflare</strong> proxy endpoint to the <strong>Google Gemini API</strong>
-      service solely to extract subject names and weekly class timings for you to review and
-      save locally.
+      If you choose to use the optional <strong>Timetable Photo Scan</strong> feature, text may
+      be processed using on-device OCR and/or the timetable image you select or capture may be
+      transmitted over an encrypted HTTPS connection through a <strong>Cloudflare Worker</strong>
+      proxy endpoint to the <strong>Google Gemini API</strong> solely to extract subject names
+      and weekly class timings for you to review and save locally.
     </p>
     <ul>
       <li>Timetable photos are transmitted over the internet only when you initiate a timetable photo scan.</li>
@@ -88,18 +89,40 @@
       <li>Please upload only class timetable images and avoid including sensitive personal details (such as ID cards, phone numbers, or passwords) in scanned photos.</li>
     </ul>
 
-    <h2>3. No Accounts or Ads</h2>
+    <h2>3. No User Accounts Required</h2>
     <ul>
       <li>The App does not require sign-up, login, email, or phone number verification.</li>
-      <li>The App does not display advertisements and does not use the Android Advertising ID for ad tracking.</li>
-      <li>We do not sell, rent, or share your personal information with third parties for marketing.</li>
+      <li>The developer does not sell, rent, or share your personal attendance records or timetable data with third parties.</li>
     </ul>
 
-    <h2>4. Anonymous Usage Analytics (v5.1+)</h2>
+    <h2>4. Advertising (Google AdMob)</h2>
     <p>
-      Starting with version <strong>5.1</strong>, WTF 75 uses <strong>Google Analytics for Firebase</strong>
-      solely to measure active usage trends and improve app stability. It collects anonymous,
-      aggregated technical and usage data such as:
+      Starting with version <strong>7.2</strong>, WTF 75 integrates the <strong>Google Mobile Ads SDK (AdMob)</strong>
+      to support the App through limited, non-intrusive banner advertisements. When ads are enabled,
+      Google AdMob and its advertising partners may collect and process technical data to serve,
+      measure, and protect ads from fraud, including:
+    </p>
+    <ul>
+      <li>Device identifiers such as the Android Advertising ID (<code>AD_ID</code>)</li>
+      <li>IP address (used for approximate location and fraud prevention)</li>
+      <li>Device model, OS version, app interaction events, and basic diagnostic/performance data</li>
+    </ul>
+    <p>
+      Your personal attendance records, subject names, timetable contents, and uploaded photos are
+      <strong>never</strong> shared with AdMob or advertisers. You can reset or delete your
+      Advertising ID and opt out of personalized ads anytime in your Android settings
+      (<strong>Settings &rarr; Google &rarr; Ads</strong>). Learn more in
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>
+      and
+      <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from apps that use its services</a>.
+    </p>
+
+    <h2>5. Anonymous Usage Analytics &amp; Remote Config</h2>
+    <p>
+      WTF 75 uses <strong>Google Analytics for Firebase</strong> and <strong>Firebase Remote Config</strong>
+      to understand general usage trends, improve app stability, and manage non-personal feature
+      settings (such as remotely toggling banner ad display). These services process anonymous,
+      aggregated technical data such as:
     </p>
     <ul>
       <li>App opens, session counts, and general engagement metrics</li>
@@ -108,49 +131,49 @@
       <li>Basic non-personal feature events (such as timetable scan attempts or theme changes)</li>
     </ul>
     <p>
-      The App removes the Android Advertising ID (<code>AD_ID</code>) permission and disables
-      Advertising ID collection. It does <strong>not</strong> send your name, email address,
-      phone number, attendance records, subject names, timetable contents, or uploaded photos to
-      Firebase Analytics. Technical data processed by Firebase is governed by Google's privacy
-      policy.
+      The App does <strong>not</strong> send your name, email address, phone number, attendance
+      records, subject names, timetable contents, or uploaded photos to Firebase. Technical data
+      processed by Firebase is governed by
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.
     </p>
 
-    <h2>5. Device Permissions</h2>
+    <h2>6. Device Permissions</h2>
     <ul>
       <li><strong>Notifications:</strong> Used only if you enable 10-minute pre-class reminders, generated locally on your device.</li>
       <li><strong>Photos / Media or Camera:</strong> Accessed strictly when you choose to scan a timetable photo.</li>
-      <li><strong>Internet &amp; Network Access:</strong> Used for the optional Timetable Photo Scan feature and anonymous usage analytics (v5.1+).</li>
+      <li><strong>Internet &amp; Network Access:</strong> Used for the optional Timetable Photo Scan, Firebase Analytics &amp; Remote Config, and Google AdMob banner ads.</li>
+      <li><strong>Advertising ID (<code>AD_ID</code>):</strong> Used by Google AdMob to serve and measure advertisements, controllable through your Android device settings.</li>
     </ul>
 
-    <h2>6. Data Control &amp; Deletion</h2>
+    <h2>7. Data Control &amp; Deletion</h2>
     <p>
-      You have full control over your attendance records and can edit or delete them inside
-      the App anytime. Clearing the App's storage from Android Settings or uninstalling the
-      App permanently deletes all locally saved data from your phone (and resets the local
-      anonymous Firebase app-instance identifier).
+      You have full control over your attendance records and can export, edit, or delete them inside
+      the App anytime. Clearing the App's storage from Android Settings or uninstalling the App
+      permanently deletes all locally saved data from your phone (and resets the local anonymous
+      Firebase app-instance identifier). You can also reset or delete your Advertising ID anytime
+      in Android Settings.
     </p>
 
-    <h2>7. Children's Privacy</h2>
+    <h2>8. Children's Privacy</h2>
     <p>
-      The App is designed as a general student utility and does not knowingly collect personal
-      account information from children under 18 years of age.
+      The App is designed as a general student utility for college and school students and does not
+      knowingly collect personal account information from children under 18 years of age.
     </p>
 
-    <h2>8. Indian Data Protection Note</h2>
+    <h2>9. Indian Data Protection Note</h2>
     <p>
-      This Privacy Policy aligns with applicable Indian privacy principles, including the
-      Digital Personal Data Protection Act, 2023. If future versions introduce cloud backups,
-      user accounts, or advertising SDKs, this policy will be updated before those features
-      are enabled.
+      This Privacy Policy aligns with applicable Indian privacy principles, including the Digital
+      Personal Data Protection Act, 2023. If future versions introduce cloud backups or user
+      accounts, this policy will be updated before those features are enabled.
     </p>
 
-    <h2>9. Changes to This Policy</h2>
+    <h2>10. Changes to This Policy</h2>
     <p>
       We may update this Privacy Policy as App features evolve. Any changes will be posted on
       this page with an updated Effective Date.
     </p>
 
-    <h2>10. Contact &amp; Developer Support</h2>
+    <h2>11. Contact &amp; Developer Support</h2>
     <div class="contact-box">
       <p style="margin-bottom: 4px;"><strong>Developer:</strong> Himanshu Jangid</p>
       <p style="margin-bottom: 4px;"><strong>Location:</strong> Rajasthan, India</p>
